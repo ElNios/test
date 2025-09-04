@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>自訂 Google CSE 範例</title>
+
+<!-- 範例 CSS：覆寫 Google CSE 常見 class -->
+<style>
+  body { font-family: "Noto Sans TC", Arial, sans-serif; margin: 24px; color:#222; }
+  h1 { font-size: 20px; margin-bottom:12px; }
+
+  /* 容器寬度與置中 */
+  .search-wrapper {
+    max-width: 980px;
+    margin: 0 auto;
+  }
+
+  /* 調整整個搜尋區塊外框 */
+  .gcse-search { width:100%; }
+
+  /* 搜尋輸入框外觀 */
+  /* 注意：Google CSE 會生成多層 class，以下是常見可覆寫的 target */
+  .gsc-input-box, .gsc-input {
+    border: 2px solid #0b76d1 !important;
+    border-radius: 12px !important;
+    padding: 10px 12px !important;
+    box-shadow: 0 2px 6px rgba(11,118,209,0.08);
+    font-size: 16px !important;
+  }
+
+  /* 搜尋按鈕 */
+  .gsc-search-button-v2 {
+    background: linear-gradient(180deg,#0b76d1,#065fa8) !important;
+    color: #fff !important;
+    border-radius: 10px !important;
+    padding: 8px 14px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 2px 6px rgba(11,118,209,0.15);
+  }
+
+  /* 搜尋結果每一列 */
+  .gsc-results .gsc-webResult, 
+  .gsc-results .gsc-result {
+    border-bottom: 1px solid #eee;
+    padding: 14px 0;
+  }
+
+  /* 結果標題 */
+  .gs-title a, .gsc-webResult .gs-title a {
+    color: #0b76d1 !important;
+    font-size: 18px !important;
+    text-decoration: none !important;
+  }
+  .gs-title a:hover { text-decoration: underline !important; }
+
+  /* 結果摘要 */
+  .gs-bidi-start-align, .gsc-result .gs-bidi-start-align {
+    color: #555 !important;
+    font-size: 14px !important;
+    line-height: 1.5;
+  }
+
+  /* 縮圖（若有） */
+  .gsc-thumbnail-inside .gsc-thumbnail-img, 
+  .gsc-table-result .gsc-thumbnail-img {
+    border-radius: 6px !important;
+    width: 120px !important;
+    height: 80px !important;
+    object-fit: cover !important;
+  }
+
+  /* 分頁按鈕 */
+  .gsc-cursor-page {
+    background: #fff !important;
+    border: 1px solid #ddd !important;
+    padding: 6px 10px !important;
+    border-radius: 6px !important;
+    margin: 0 4px !important;
+  }
+  .gsc-cursor-current-page {
+    background: #0b76d1 !important;
+    color: #fff !important;
+  }
+
+  /* 小螢幕優化 */
+  @media (max-width:640px) {
+    .gsc-input, .gsc-input-box { font-size: 14px !important; padding:8px !important; }
+    .gsc-thumbnail-inside .gsc-thumbnail-img { width:80px !important; height:56px !important; }
+  }
+</style>
+</head>
+<body>
+  <div class="search-wrapper">
+    <h1>自訂樣式的 Google CSE（ID: d1a6e9b3228564d18）</h1>
+
+    <!-- 這個 div 會產生搜尋框 + 搜尋結果 -->
+    <div class="gcse-search"></div>
+
+    <p style="margin-top:18px; color:#666; font-size:13px;">
+      註：若要圖片搜尋或完整結果，請在 CSE 控制台啟用 Image Search 並確認 CSE 為公開。
+    </p>
+  </div>
+
+  <!-- 將 YOUR ID 換成你的 CSE ID（已填入 d1a6e9b3228564d18） -->
+  <script async src="https://cse.google.com/cse.js?cx=d1a6e9b3228564d18"></script>
+</body>
+</html>
